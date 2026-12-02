@@ -1,0 +1,19 @@
+# 仓库根目录 = D:/p7/智能客服项目
+# 只纳入三个项目目录，其余（docker-compose、mysql、images、zixie_backend、压缩包等）一律忽略
+/*
+
+!/.gitignore
+!/customer-service-backend/
+!/customer-service-frontend/
+!/ecommerce-service-backend/
+!/docs/
+!/README.md
+
+# 不公开的面试材料
+customer-service-backend/智能客服项目-面试讲解稿.md
+customer-service-backend/智能客服项目-SaaS交付与面试问答.md
+
+# 系统/编辑器杂项
+.DS_Store
+Thumbs.db
+*.swp

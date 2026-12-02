@@ -1,0 +1,54 @@
+"""
+接口层的数据约束：遵循方: 前端和服务端
+前端json字符串----->数据模型（接收前端json数据）------业务层逻辑使用
+业务层逻辑使用完（领域数据模型）----->接口数据模型----返回给前端
+
+schema-----转成------domain----service/engine(使用)
+domain-----转成------schema----前端用
+
+"""
+
+from pydantic import BaseModel
+from typing import Any
+from app.domain.messages import ChatHistoryMessage
+
+
+class ChatObject(BaseModel):
+    id: str
+    type: str
+    title: str | None = None
+    attributes: dict[str, Any] = {}
+
+
+class ChatBotMessage(BaseModel):
+    text: str | None = None
+    object: ChatObject | None = None
+    # RAG 问答命中的资料来源（文档名、章节、链接、相似度），非 RAG 回复为 null
+    sources: list[dict[str, Any]] | None = None
+
+
+class ChatRequest(BaseModel):
+    sender_id: str
+    text: str | None = None
+    object: ChatObject | None = None
+
+
+class ChatResponse(BaseModel):
+    sender_id: str
+    message_id: str
+    messages: list[ChatBotMessage]
+
+
+
+
+class AvatarSessionResponse(BaseModel):
+    """前端 lm-avatar-chat-sdk 初始化所需会话 JSON。"""
+    sessionId: str
+    rtcParams: dict = {}
+    avatarAssets: dict = {}
+
+
+
+class ChatMessageResponse(BaseModel):
+    sender_id: str
+    messages: list[ChatHistoryMessage]

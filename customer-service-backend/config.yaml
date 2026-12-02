@@ -1,0 +1,35 @@
+model_list:
+  - model_name: qwen-turbo
+    litellm_params:
+      model: qwen/qwen-turbo
+      api_key: ${QWEN_API_KEY}
+      api_base: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+  - model_name: deepseek-chat
+    litellm_params:
+      model: deepseek/deepseek-chat
+      api_key: ${DEEPSEEK_API_KEY}
+
+general_settings:
+  master_key: "sk-master-123456"
+  disable_spend_logs: true
+
+
+#model_list:
+#  - model_name: qwen-turbo
+#    litellm_params:
+#      model: qwen/qwen-turbo
+#      api_key: ${QWEN_API_KEY}
+#      api_base: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+#  - model_name: deepseek-chat
+#    litellm_params:
+#      model: deepseek/deepseek-chat
+#      api_key: ${DEEPSEEK_API_KEY}
+#
+#general_settings:
+#  database_url: "sqlite:///litellm.db"
+#  master_key: ${LITELLM_MASTER_KEY}
+
+
+#启动命令   uv tool run litellm --config config.yaml --port 4000 --host 0.0.0.0
+
+#启动之后显示错误，需要虚拟机docker部署启动，暂不实现这个功能

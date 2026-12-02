@@ -1,0 +1,38 @@
+[project]
+name = "customer-service-backend"
+version = "0.1.0"
+description = "Add your description here"
+requires-python = ">=3.11"
+dependencies = [
+    "aiomysql>=0.3.2",
+    "alibabacloud-lingmou20250527>=1.8.0",
+    "asyncmy==0.2.11",
+    "cryptography==46.0.4",
+    "elasticsearch[async]>=8,<9",
+    "fastapi[standard]==0.128.0",
+    "huggingface-hub==0.36.0",
+    "jieba==0.42.1",
+    "langchain==1.2.7",
+    "langchain-deepseek==1.0.1",
+    "langchain-huggingface==1.2.1",
+    "langgraph==1.0.7",
+    "loguru==0.7.3",
+    "omegaconf==2.3.0",
+    "pymilvus>=2.4",
+    "pyyaml==6.0.3",
+    "qdrant-client==1.16.2",
+    "redis>=5.0",
+    "sentence-transformers>=3.0",
+    "sqlalchemy==2.0.46",
+]
+
+[project.scripts]
+customer-service-backend = "customer_service_backend:main"
+
+[[tool.uv.index]]
+url = "https://pypi.tuna.tsinghua.edu.cn/simple"
+default = true
+
+[build-system]
+requires = ["uv_build>=0.12.15,<0.13.0"]
+build-backend = "uv_build"

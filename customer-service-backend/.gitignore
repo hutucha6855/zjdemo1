@@ -1,0 +1,31 @@
+# ===== 环境与依赖 =====
+.venv/
+.idea/
+.vscode/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# ===== 密钥与本地配置（绝不提交真实值）=====
+.env
+.env.*
+!.env.example
+
+# ===== 模型权重与缓存 =====
+models/
+*.safetensors
+*.bin
+*.pt
+*.onnx
+
+# ===== 运行产物 =====
+*.log
+logs/
+data/knowledge_base/qdrant_backup/
+
+# ===== 个人材料 =====
+*.pdf
+.workbuddy/
